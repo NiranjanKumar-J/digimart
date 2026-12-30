@@ -14,9 +14,7 @@ if (loggedIn !== "true") {
 }
 
 const user =
-    JSON.parse(
-        localStorage.getItem("digimartUser")
-    );
+    DigiMartDemoAuth.readUser();
 
 if (!user) {
 
@@ -30,6 +28,7 @@ if (!user) {
 
 }
 
+if (user && loggedIn === "true") {
 document.getElementById("profileName")
     .textContent =
     user.fullname;
@@ -86,3 +85,4 @@ document.getElementById("logoutBtn")
 
         }
     );
+}

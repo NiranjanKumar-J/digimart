@@ -236,15 +236,7 @@ checkoutForm.addEventListener(
 
             customer: {
 
-                name: name,
-
-                mobile: mobile,
-
-                address: address,
-
-                city: city,
-
-                pincode: pincode
+                name: "Demo Customer"
 
             },
 
@@ -270,7 +262,7 @@ checkoutForm.addEventListener(
         );
 
         alert(
-            "Order placed successfully!"
+            "Demo order created. No payment was taken."
         );
 
         window.location.href =

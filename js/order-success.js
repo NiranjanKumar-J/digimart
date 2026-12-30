@@ -14,6 +14,7 @@ if (!order) {
 
 }
 
+if (order) {
 document.getElementById(
     "order-id"
 ).textContent =
@@ -68,3 +69,4 @@ document.getElementById(
 ).textContent =
     "₹" +
     total.toLocaleString("en-IN");
+}
