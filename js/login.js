@@ -13,17 +13,15 @@ const remember =
 
 loginForm.addEventListener(
     "submit",
-    function (event) {
+    async function (event) {
 
         event.preventDefault();
         const savedUser =
-            JSON.parse(
-                localStorage.getItem("digimartUser")
-            );
-        if (!savedUser) {
+            DigiMartDemoAuth.readUser();
+        if (!savedUser || !savedUser.passwordHash || !Array.isArray(savedUser.salt)) {
 
             alert(
-                "No account found.\nPlease register first."
+                "No demo account found (old accounts must register again).\nPlease register first."
             );
 
             return;
@@ -34,11 +32,14 @@ loginForm.addEventListener(
         const enteredEmail =
             email.value.trim().toLowerCase();
 
-        const enteredPassword =
-            password.value;
+        if (!window.crypto?.subtle) {
+            alert("Open the demo on HTTPS or localhost.");
+            return;
+        }
+        const enteredPasswordHash = await DigiMartDemoAuth.hash(password.value, savedUser.salt);
         if (
             enteredEmail !== savedUser.email ||
-            enteredPassword !== savedUser.password
+            enteredPasswordHash !== savedUser.passwordHash
         ) {
 
             alert(

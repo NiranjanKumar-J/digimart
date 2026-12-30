@@ -9,7 +9,7 @@ const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirm");
 const terms = document.getElementById("terms");
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
     if (fullname.value.trim().length < 3) {
@@ -75,6 +75,12 @@ form.addEventListener("submit", function (event) {
 
     }
 
+    if (!window.crypto?.subtle) {
+        alert("Open the demo on HTTPS or localhost.");
+        return;
+    }
+    const salt = DigiMartDemoAuth.newSalt();
+    const passwordHash = await DigiMartDemoAuth.hash(password.value, salt);
     const user = {
 
         fullname:
@@ -89,8 +95,8 @@ form.addEventListener("submit", function (event) {
         dob:
             dob.value,
 
-        password:
-            password.value
+        salt,
+        passwordHash
 
     };
     localStorage.setItem(
@@ -104,7 +110,7 @@ form.addEventListener("submit", function (event) {
 
 
     alert(
-        "Registration successful!\nPlease login to continue."
+        "Demo registration successful!\nPlease login to continue."
     );
     window.location.href =
         "login.html";
