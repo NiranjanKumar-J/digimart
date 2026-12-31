@@ -1,5 +1,7 @@
 # DigiMart
 
+**Live demo:** [https://digimart-teal.vercel.app](https://digimart-teal.vercel.app)
+
 A frontend electronics storefront prototype built with HTML, CSS and JavaScript. Explore products, filters, item details, cart, account screens and a simulated checkout.
 
 ## Run locally
